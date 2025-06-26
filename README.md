@@ -43,7 +43,6 @@ ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/o
 ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_manager.yml ... --ask-pass --ask-become-pass
 $env:ADMIN_PASSWORD="<YourPassword>"
 .\promote.ps1
-
 .\domain.ps1
 .\windows_server_setup.ps1
 ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
@@ -57,8 +56,6 @@ PowerShell scripts `generate_winrm_cert_dc1.ps1` and
 over HTTPS.
 
 Running the playbooks and scripts in this order configures network settings, promotes the domain controller, joins the file server to the domain, installs the Caldera server, deploys the Wazuh manager, and installs Wazuh agents on both Linux and Windows hosts.
-
-For complete instructions see [`docs/operation_redtrace_kypo.md`](docs/operation_redtrace_kypo.md) and [`docs/operation_redtrace_steps.md`](docs/operation_redtrace_steps.md).
 
 ##	References
 
