@@ -1,6 +1,6 @@
 # Operation RedTrace
 
-This repository contains Ansible playbooks and PowerShell scripts for Operation RedTrace. The scenario files reside in `scenarios/operation-redtrace/` and include the topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [`docs/operation_redtrace_kypo.md`](docs/operation_redtrace_kypo.md) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises.
+This repository contains Ansible playbooks and PowerShell scripts for Operation RedTrace. The scenario files reside in `scenarios/operation-redtrace/` and include the topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [Operation RedTrace - KYPO Edition v0.77](Operation%20RedTrace%20-%20KYPO%20Edition%20v0.77.docx) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises.
 
 ![Network Diagram](diagram.png)
 
@@ -12,7 +12,7 @@ Ensure Ansible is installed on the control machine. Install the required collect
 ansible-galaxy collection install -r requirements.yml
 ```
 
-## Preparing the Proxmox / KYPO environment
+## Preparing the environment
 
 1. Import the necessary base ISOs (Kali Linux, Ubuntu 22.04, Windows Server 2019, etc.) and create the `vmbr1` bridge on the `172.25.0.0/24` network.
 2. Create the virtual machines defined in `scenarios/operation-redtrace/topology.yaml` and assign the following IP addresses:
@@ -31,7 +31,7 @@ Install Ansible that can reach all VMs. Copy the files from `inventory/` to `/et
 
 ## Playbook and script execution order
 
-The following image shows the working environment used over Proxmox VE.
+The following image shows this working environment.
 
 ![Work Environment](screenshots/00_work_environment.png)
 
