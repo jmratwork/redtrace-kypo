@@ -1,6 +1,6 @@
 # Operation RedTrace
 
-This repository contains the Ansible playbooks, PowerShell scripts and topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [`Operation RedTrace - KYPO Edition v0.77.docx`](Operation%20RedTrace%20-%20KYPO%20Edition%20v0.77.docx) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises.
+This repository contains Ansible playbooks and PowerShell scripts for Operation RedTrace. The scenario files reside in `scenarios/operation-redtrace/` and include the topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [`docs/operation_redtrace_kypo.md`](docs/operation_redtrace_kypo.md) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises.
 
 ![Network Diagram](diagram.png)
 
@@ -15,7 +15,7 @@ ansible-galaxy collection install -r requirements.yml
 ## Preparing the Proxmox / KYPO environment
 
 1. Import the necessary base ISOs (Kali Linux, Ubuntu 22.04, Windows Server 2019, etc.) and create the `vmbr1` bridge on the `172.25.0.0/24` network.
-2. Create the virtual machines defined in `topology.yaml` and assign the following IP addresses:
+2. Create the virtual machines defined in `scenarios/operation-redtrace/topology.yaml` and assign the following IP addresses:
    - `Audit-Control-01` – 172.25.0.10
    - `WebServer-01` – 172.25.0.20
    - `FileServer-01` – 172.25.0.30
@@ -36,16 +36,19 @@ The following image shows the working environment used over Proxmox VE.
 ![Work Environment](screenshots/00_work_environment.png)
 
 ```bash
-ansible-playbook -i inventory/hosts_ip.ini playbooks/set_static_ip_linux_netplan.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i inventory/hosts_ip.ini playbooks/set_static_ip_linux_nmcli.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i inventory/hosts.ini playbooks/set_static_ip_windows.yml ...
-ansible-playbook -i inventory/hosts.ini playbooks/install_caldera_server.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i inventory/hosts.ini playbooks/install_wazuh_manager.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts_ip.ini scenarios/operation-redtrace/playbooks/set_static_ip_linux_netplan.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts_ip.ini scenarios/operation-redtrace/playbooks/set_static_ip_linux_nmcli.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/set_static_ip_windows.yml ...
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_caldera_server.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_manager.yml ... --ask-pass --ask-become-pass
+$env:ADMIN_PASSWORD="<YourPassword>"
 .\promote.ps1
+
 .\domain.ps1
 .\windows_server_setup.ps1
-ansible-playbook -i inventory/hosts.ini playbooks/install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
 .\install_wazuh_agent_windows.ps1
+Ensure the $env:ADMIN_PASSWORD variable is set before running the PowerShell scripts.
 ```
 
 After the domain controller and file server are configured, run the
@@ -55,7 +58,7 @@ over HTTPS.
 
 Running the playbooks and scripts in this order configures network settings, promotes the domain controller, joins the file server to the domain, installs the Caldera server, deploys the Wazuh manager, and installs Wazuh agents on both Linux and Windows hosts.
 
-For complete instructions see the two Word documents included with this repository.
+For complete instructions see [`docs/operation_redtrace_kypo.md`](docs/operation_redtrace_kypo.md) and [`docs/operation_redtrace_steps.md`](docs/operation_redtrace_steps.md).
 
 ##	References
 
