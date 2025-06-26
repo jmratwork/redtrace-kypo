@@ -27,7 +27,7 @@ ansible-galaxy collection install -r requirements.yml
 Create the control machine and assign the following IP address:   
    - `Ansible-Control` – 172.25.0.60
 
-Install Ansible that can reach all VMs. Copy `hosts*.ini` to `/etc/ansible/hosts` or supply it with `-i` when running playbooks.
+Install Ansible that can reach all VMs. Copy the files from `inventory/` to `/etc/ansible/hosts` or supply them with `-i` when running playbooks.
 
 ## Playbook and script execution order
 
@@ -36,15 +36,15 @@ The following image shows the working environment used over Proxmox VE.
 ![Work Environment](screenshots/00_work_environment.png)
 
 ```bash
-ansible-playbook -i hosts_ip.ini set_static_ip_linux_netplan.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i hosts_ip.ini set_static_ip_linux_nmcli.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i hosts.ini set_static_ip_windows.yml ...
-ansible-playbook -i hosts.ini install_caldera_server.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i hosts.ini install_wazuh_manager.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i inventory/hosts_ip.ini playbooks/set_static_ip_linux_netplan.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i inventory/hosts_ip.ini playbooks/set_static_ip_linux_nmcli.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i inventory/hosts.ini playbooks/set_static_ip_windows.yml ...
+ansible-playbook -i inventory/hosts.ini playbooks/install_caldera_server.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i inventory/hosts.ini playbooks/install_wazuh_manager.yml ... --ask-pass --ask-become-pass
 .\promote.ps1
 .\domain.ps1
 .\windows_server_setup.ps1
-ansible-playbook -i hosts.ini install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i inventory/hosts.ini playbooks/install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
 .\install_wazuh_agent_windows.ps1
 ```
 
