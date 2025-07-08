@@ -35,3 +35,4 @@ This file outlines optional hands-on tasks for participants after deploying the 
 
 These exercises provide a starting point for exploring attacker and defender workflows. Feel free to expand on them or create your own scenarios using the provided infrastructure.
 
+For a full APT simulation walkthrough, see `advanced-exercises.md`.
