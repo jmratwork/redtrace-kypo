@@ -1,6 +1,6 @@
 # Operation RedTrace
 
-This repository contains Ansible playbooks and PowerShell scripts for Operation RedTrace. The scenario files reside in `scenarios/operation-redtrace/` and include the topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [Operation RedTrace - KYPO Edition v0.77](Operation%20RedTrace%20-%20KYPO%20Edition%20v0.77.docx) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises. Additional hands-on tasks are available in [`docs/advanced-exercises.md`](docs/advanced-exercises.md).
+This repository contains Ansible playbooks and PowerShell scripts for Operation RedTrace. The scenario files reside in `scenarios/operation-redtrace/` and include the topology for a training lab where the Red Team uses **MITRE Caldera** while the Blue Team defends with **Wazuh**. [Operation RedTrace - KYPO Edition v0.78](Operation%20RedTrace%20-%20KYPO%20Edition%20v0.78.docx) includes full step‑by‑step instructions, and [`docs/exercises.md`](docs/exercises.md) provides suggested training exercises. Additional hands-on tasks are available in [`docs/advanced-exercises.md`](docs/advanced-exercises.md).
 
 ![Network Diagram](diagram.png)
 
