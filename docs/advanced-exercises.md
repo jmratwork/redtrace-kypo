@@ -48,6 +48,19 @@ Mimikatz, demonstrating a full compromise path across the environment.
 * **Cyber Threat Intelligence Specialist (Profile 4)** – applying knowledge of
   APT tactics and techniques while simulating a real threat.
 
+#### Starting State
+* Caldera is running on **Audit-Control-01** (`screenshots/05_after_install_caldera_server.png`).
+* Web and file servers are reachable over the network.
+
+#### Steps
+1. Generate Sandcat payloads for Linux and Windows via **Agents → Deploy**.
+2. Execute the payloads on **WebServer-01** and **FileServer-01**.
+3. Start the RedTrace operation from the **Operations** page.
+
+#### Expected Output
+Both agents appear online and the operation stages succeed as shown in the
+Caldera dashboard.
+
 ## Exercise 2: Detecting and Analysing Malicious Activity (Blue Team)
 
 ### Challenge Description
@@ -89,6 +102,19 @@ specific alert, highlighting a gap in current detection rules.
   managing detection of an ongoing attack.
 * **Digital Forensics Investigator (Profile 11)** – investigating event logs to
   understand attacker actions.
+
+#### Starting State
+* The RedTrace operation from Exercise 1 has run.
+* Wazuh dashboard is reachable on **SIEM-Node** (`screenshots/07_after_install_wazuh_manager.png`).
+
+#### Steps
+1. Open Kibana at `http://172.25.0.50:5601` and select **Wazuh**.
+2. Review alerts in **Security Events** and filter by host or severity.
+3. Inspect an alert and correlate it with the operation timeline.
+
+#### Expected Output
+You should see alerts for privilege escalation and new account creation related
+to the RedTrace activity.
 
 ## Exercise 3: Identifying Sensitive Data at Risk (Impact Analysis)
 
@@ -134,4 +160,18 @@ regulations such as GDPR.
   implications of personal data exposure and related compliance requirements.
 * **Cyber Incident Responder (Profile 2)** – assessing impact as part of the
   incident response process.
+
+#### Starting State
+* Compromised hosts are still accessible from the previous exercises.
+
+#### Steps
+1. Search `/var/www` and similar directories on **WebServer-01** for files such
+   as backups containing personal data.
+2. On **FileServer-01**, check locations like `C:\HR` for spreadsheets.
+3. Use Wazuh or local logs to verify if these files were accessed.
+
+#### Expected Output
+Identify at least one sensitive file on each host. Logs should confirm whether
+the attacker touched those files. An example file search is shown in
+`screenshots/29_file_server_transfer_files.png`.
 
