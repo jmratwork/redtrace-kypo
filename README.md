@@ -12,6 +12,18 @@ Ensure Ansible is installed on the control machine. Install the required collect
 ansible-galaxy collection install -r requirements.yml
 ```
 
+## Scenario files
+
+Several helper files in the repository streamline the KYPO deployment:
+
+- `topology.yml` – a concise description of the lab network that can be imported
+  into the cyber‑range to recreate the layout shown in
+  `screenshots/00_work_environment.png`.
+- `variables.yml` – default variables consumed by the provisioning playbook.
+  Pass it with `-e @variables.yml` when running Ansible.
+- `training.json` – a set of optional training tasks that can be uploaded to the
+  KYPO portal. The challenges reference images in the `screenshots/` directory.
+
 ## Preparing the environment
 
 1. Import the necessary base ISOs (Kali Linux, Ubuntu 22.04, Windows Server 2019, etc.) and create the `vmbr1` bridge on the `172.25.0.0/24` network.
@@ -36,16 +48,12 @@ The following image shows this working environment.
 ![Work Environment](screenshots/00_work_environment.png)
 
 ```bash
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts_ip.ini scenarios/operation-redtrace/playbooks/set_static_ip_linux_netplan.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts_ip.ini scenarios/operation-redtrace/playbooks/set_static_ip_linux_nmcli.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/set_static_ip_windows.yml ...
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_caldera_server.yml ... --ask-pass --ask-become-pass
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_manager.yml ... --ask-pass --ask-become-pass
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini \
+  provisioning/playbook.yml -e @variables.yml --ask-pass --ask-become-pass
 $env:ADMIN_PASSWORD="<YourPassword>"
 .\promote.ps1
 .\domain.ps1
 .\windows_server_setup.ps1
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini scenarios/operation-redtrace/playbooks/install_wazuh_agent_linux.yml ... --ask-pass --ask-become-pass
 .\install_wazuh_agent_windows.ps1
 Ensure the $env:ADMIN_PASSWORD variable is set before running the PowerShell scripts.
 ```
