@@ -1,0 +1,5 @@
+interface_name: ens19
+static_ip: ""
+dns_servers:
+  - "172.16.217.5"
+  - "172.16.217.6"

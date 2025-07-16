@@ -1,0 +1,32 @@
+topology:
+  name: Operation_RedTrace
+  version: 1.0
+  description: |
+    Virtual topology for the "Operation RedTrace" scenario.
+    Emulates a corporate environment with Windows and Linux machines, an Active Directory domain, and a central SIEM/logging node.
+  nodes:
+    - name: Audit-Control-01
+      os: kali-linux-2025.1
+      role: Red Team Operator
+      ip: 172.25.0.10
+    - name: WebServer-01
+      os: ubuntu-22.04
+      role: Vulnerable Web Server
+      ip: 172.25.0.20
+    - name: FileServer-01
+      os: windows-server-2019
+      role: File Share (Domain Member)
+      ip: 172.25.0.30
+    - name: DomainController
+      os: windows-server-2019
+      role: Active Directory Domain Controller
+      ip: 172.25.0.40
+    - name: SIEM-Node
+      os: ubuntu-22.04
+      role: Monitoring & SIEM
+      ip: 172.25.0.50
+  networks:
+    - name: enterprise_net
+      cidr: 172.25.0.0/24
+      accessible_by_user: true
+

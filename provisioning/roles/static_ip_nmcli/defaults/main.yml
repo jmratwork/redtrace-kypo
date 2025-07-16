@@ -1,0 +1,6 @@
+interface_name: eth1
+connection_name: "Wired connection 2"
+static_ip: ""
+dns_servers:
+  - "172.16.217.5"
+  - "172.16.217.6"
