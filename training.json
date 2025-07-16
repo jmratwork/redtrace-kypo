@@ -1,0 +1,53 @@
+{
+  "levels": [
+    {
+      "title": "Launching a Caldera Operation",
+      "content": "Open the Kali VM and browse to http://172.25.0.10:8888. Log in with admin:admin and create a new operation targeting the Windows File Server.",
+      "solution": "The operation page shows each phase completed after the agent checks in.",
+      "hint": "See screenshots/05_after_install_caldera_server.png for the Caldera UI."
+    },
+    {
+      "title": "Detecting the Attack with Wazuh",
+      "content": "On SIEM-Node open Kibana at http://172.25.0.50:5601 and look in the Wazuh app under Security Events. Filter by 172.25.0.30 to view alerts.",
+      "solution": "Alerts referencing Caldera activity appear in the dashboard.",
+      "hint": "screenshots/07_after_install_wazuh_manager.png shows the expected interface."
+    },
+    {
+      "title": "Analyzing Log Events",
+      "content": "From an alert choose View event and note the rule name and timestamp. Compare with the Caldera operation timeline.",
+      "solution": "The raw log contains the rule ID confirming the activity.",
+      "hint": "Look for JSON output similar to the Wazuh screenshot." 
+    },
+    {
+      "title": "Exploring Lateral Movement",
+      "content": "On FileServer-01 run psexec with the credentials from Exercise 1 or use the Caldera lateral movement ability. Monitor Wazuh for remote service alerts.",
+      "solution": "A shell opens on the target and Wazuh logs the activity.",
+      "hint": "Refer to screenshots/30_file_server_active_directory.png for context." 
+    },
+    {
+      "title": "Cleanup and Reflection",
+      "content": "Stop the Caldera operation, remove the agent from the File Server and review the Wazuh alerts.",
+      "solution": "Caldera shows the operation stopped and no further check-ins occur.",
+      "hint": "See screenshots/33_domain_controller_snapshots.png." 
+    },
+    {
+      "title": "Launching the RedTrace Attack Simulation",
+      "content": "Deploy Sandcat agents on WebServer-01 and FileServer-01 from Caldera and launch the predefined RedTrace operation.",
+      "solution": "New agents appear online and the operation stages succeed in Caldera.",
+      "hint": "Ensure Caldera is running on Audit-Control-01 before starting." 
+    },
+    {
+      "title": "Detecting and Analysing Malicious Activity",
+      "content": "Use the Wazuh web console to review alerts generated during the RedTrace operation. Investigate one alert in depth.",
+      "solution": "Alerts show privilege escalation and new account creation associated with the attack.",
+      "hint": "Open Kibana at http://172.25.0.50:5601 and select the Wazuh app." 
+    },
+    {
+      "title": "Identifying Sensitive Data at Risk",
+      "content": "Search the compromised hosts for files containing personal data and verify through logs whether they were accessed.",
+      "solution": "Files such as customers_dump.sql and Employees_Records.xlsx were accessed by the attacker, indicating a data breach.",
+      "hint": "Check directories like /var/www on the web server and C:\\HR on the file server." 
+    }
+  ]
+}
+

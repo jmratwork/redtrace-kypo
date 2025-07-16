@@ -1,0 +1,27 @@
+---
+- hosts: "linux:!Audit-Control-01"
+  become: yes
+  roles:
+    - static_ip_netplan
+
+- hosts: Audit-Control-01
+  become: yes
+  roles:
+    - static_ip_nmcli
+    - caldera
+
+- hosts: windows
+  gather_facts: false
+  roles:
+    - static_ip_windows
+
+- hosts: SIEM-Node
+  become: yes
+  roles:
+    - wazuh_manager
+
+- hosts: WebServer-01
+  become: yes
+  roles:
+    - wazuh_agent
+
