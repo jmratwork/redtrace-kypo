@@ -6,3 +6,4 @@ Install-ADDSForest `
   -SafeModeAdministratorPassword (ConvertTo-SecureString $env:ADMIN_PASSWORD -AsPlainText -Force) `
   -InstallDns `
   -Force
+
