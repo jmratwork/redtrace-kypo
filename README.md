@@ -28,11 +28,11 @@ Several helper files in the repository streamline the KYPO deployment:
 
 1. Import the necessary base ISOs (Kali Linux, Ubuntu 22.04, Windows Server 2019, etc.) and create the `vmbr1` bridge on the `172.25.0.0/24` network.
 2. Create the virtual machines defined in `scenarios/operation-redtrace/topology.yaml` and assign the following IP addresses:
-   - `Audit-Control-01` – 172.25.0.10
-   - `WebServer-01` – 172.25.0.20
-   - `FileServer-01` – 172.25.0.30
-   - `DomainController` – 172.25.0.40
-   - `SIEM-Node` – 172.25.0.50
+   - `audit-control-01` – 172.25.0.10
+   - `webserver-01` – 172.25.0.20
+   - `fileserver-01` – 172.25.0.30
+   - `domaincontroller` – 172.25.0.40
+   - `siem-node` – 172.25.0.50
 
 ## Preparing the control machine
 
