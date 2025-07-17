@@ -16,9 +16,10 @@ ansible-galaxy collection install -r requirements.yml
 
 Several helper files in the repository streamline the KYPO deployment:
 
-- `topology.yml` – a concise description of the lab network that can be imported
-  into the cyber‑range to recreate the layout shown in
-  `screenshots/00_work_environment.png`.
+- `topology.yml` – description of the lab network. Import this file into the
+  KYPO cyber‑range to recreate the layout shown in
+  `screenshots/00_work_environment.png`. The same file lists the VM names and
+  IP addresses used throughout the playbooks and scripts.
 - `variables.yml` – default variables consumed by the provisioning playbook.
   Pass it with `-e @variables.yml` when running Ansible.
 - `training.json` – a set of optional training tasks that can be uploaded to the
@@ -27,7 +28,7 @@ Several helper files in the repository streamline the KYPO deployment:
 ## Preparing the environment
 
 1. Import the necessary base ISOs (Kali Linux, Ubuntu 22.04, Windows Server 2019, etc.) and create the `vmbr1` bridge on the `172.25.0.0/24` network.
-2. Create the virtual machines defined in `scenarios/operation-redtrace/topology.yaml` and assign the following IP addresses:
+2. Create the virtual machines defined in `topology.yml` and assign the following IP addresses:
    - `audit-control-01` – 172.25.0.10
    - `webserver-01` – 172.25.0.20
    - `fileserver-01` – 172.25.0.30
