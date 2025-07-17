@@ -12,14 +12,14 @@ server and expand access within the network.  This provides an opportunity to
 assess how well security monitoring can detect such activity.
 
 ### Tasks
-* Deploy Caldera agents on **WebServer-01** and **FileServer-01** using the
+* Deploy Caldera agents on **webserver-01** and **fileserver-01** using the
   provided Sandcat payloads.
 * Launch the predefined RedTrace operation that carries out initial compromise,
   credential dumping and lateral movement.
 * Monitor the operation in Caldera and note the actions executed on each host.
 
 ### Technical Guidance
-1. Access **Audit-Control-01** (Kali) and ensure the Caldera service is running
+1. Access **audit-control-01** (Kali) and ensure the Caldera service is running
    with `sudo systemctl status caldera`.
 2. Open Caldera at `http://172.25.0.10:8888` and log in with `admin:admin`.
 3. Generate Linux and Windows agent payloads from the **Agents → Deploy**
@@ -49,12 +49,12 @@ Mimikatz, demonstrating a full compromise path across the environment.
   APT tactics and techniques while simulating a real threat.
 
 #### Starting State
-* Caldera is running on **Audit-Control-01** (`screenshots/05_after_install_caldera_server.png`).
+* Caldera is running on **audit-control-01** (`screenshots/05_after_install_caldera_server.png`).
 * Web and file servers are reachable over the network.
 
 #### Steps
 1. Generate Sandcat payloads for Linux and Windows via **Agents → Deploy**.
-2. Execute the payloads on **WebServer-01** and **FileServer-01**.
+2. Execute the payloads on **webserver-01** and **fileserver-01**.
 3. Start the RedTrace operation from the **Operations** page.
 
 #### Expected Output
@@ -69,7 +69,7 @@ RedTrace activities using Wazuh.  The SIEM collects logs from all hosts and
 generates alerts whenever suspicious behaviour occurs.
 
 ### Tasks
-* Access the Wazuh web console on **SIEM-Node** and review incoming alerts.
+* Access the Wazuh web console on **siem-node** and review incoming alerts.
 * Identify at least two malicious activities detected on the web and file
   servers.
 * Investigate one alert in depth to determine what happened and whether it was
@@ -105,7 +105,7 @@ specific alert, highlighting a gap in current detection rules.
 
 #### Starting State
 * The RedTrace operation from Exercise 1 has run.
-* Wazuh dashboard is reachable on **SIEM-Node** (`screenshots/07_after_install_wazuh_manager.png`).
+* Wazuh dashboard is reachable on **siem-node** (`screenshots/07_after_install_wazuh_manager.png`).
 
 #### Steps
 1. Open Kibana at `http://172.25.0.50:5601` and select **Wazuh**.
@@ -124,7 +124,7 @@ the compromised hosts that contain customer or employee information and verify
 whether those files were accessed by the attacker.
 
 ### Tasks
-* Search **WebServer-01** and **FileServer-01** for files containing personal
+* Search **webserver-01** and **fileserver-01** for files containing personal
   data.
 * Identify at least one sensitive file on each system and note its contents.
 * Using logs or file timestamps, confirm whether the attacker accessed or
@@ -140,9 +140,9 @@ whether those files were accessed by the attacker.
    files were opened or archived during the attack.
 
 ### Student-Level Answers
-On **WebServer-01** a backup file `customers_dump.sql` contained names and
+On **webserver-01** a backup file `customers_dump.sql` contained names and
 contact details.  Log entries and access times indicated it was downloaded by the
-attacker.  On **FileServer-01** the file `Employees_Records.xlsx` included staff
+attacker.  On **fileserver-01** the file `Employees_Records.xlsx` included staff
 addresses and national insurance numbers and was added to an archive created by
 the attacker.  Another customer list on the file server was not accessed.  Both
 compromised files contain personal data requiring breach notification under
@@ -165,9 +165,9 @@ regulations such as GDPR.
 * Compromised hosts are still accessible from the previous exercises.
 
 #### Steps
-1. Search `/var/www` and similar directories on **WebServer-01** for files such
+1. Search `/var/www` and similar directories on **webserver-01** for files such
    as backups containing personal data.
-2. On **FileServer-01**, check locations like `C:\HR` for spreadsheets.
+2. On **fileserver-01**, check locations like `C:\HR` for spreadsheets.
 3. Use Wazuh or local logs to verify if these files were accessed.
 
 #### Expected Output

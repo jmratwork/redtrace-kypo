@@ -1,6 +1,6 @@
 ---
 - name: Set static IP using nmcli (for Kali or NetworkManager-based systems)
-  hosts: Audit-Control-01
+  hosts: audit-control-01
   become: yes
   vars:
     interface_name: eth1

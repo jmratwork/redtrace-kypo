@@ -1,10 +1,10 @@
 ---
-- hosts: "linux:!Audit-Control-01"
+- hosts: "linux:!audit-control-01"
   become: yes
   roles:
     - static_ip_netplan
 
-- hosts: Audit-Control-01
+- hosts: audit-control-01
   become: yes
   roles:
     - static_ip_nmcli
@@ -15,12 +15,12 @@
   roles:
     - static_ip_windows
 
-- hosts: SIEM-Node
+- hosts: siem-node
   become: yes
   roles:
     - wazuh_manager
 
-- hosts: WebServer-01
+- hosts: webserver-01
   become: yes
   roles:
     - wazuh_agent

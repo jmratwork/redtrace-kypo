@@ -5,7 +5,7 @@ This file outlines optional hands-on tasks for participants after deploying the 
 ## 1. Launching a Caldera Operation
 
 ### Prerequisites
-* **Audit-Control-01** (Kali) is running and the Caldera service is installed.
+* **audit-control-01** (Kali) is running and the Caldera service is installed.
 * At least one agent has been deployed to the Windows File Server.
 
 ### Steps
@@ -24,10 +24,10 @@ checks in.
 
 ### Prerequisites
 * The RedTrace operation from Exercise 1 has been executed.
-* Wazuh manager is accessible on **SIEM-Node**.
+* Wazuh manager is accessible on **siem-node**.
 
 ### Steps
-1. Switch to the **SIEM-Node** VM (`screenshots/21_machines.png`).
+1. Switch to the **siem-node** VM (`screenshots/21_machines.png`).
 2. Browse to `http://172.25.0.50:5601` and log in to Kibana.
 3. Open the **Wazuh** app and select **Security Events**.
 4. Filter by the File Server IP `172.25.0.30`.
@@ -55,7 +55,7 @@ for how the alert screen looks.
 
 ### Prerequisites
 * Credentials from Exercise 1 are available.
-* Administrative access to **FileServer-01**.
+* Administrative access to **fileserver-01**.
 
 ### Steps
 1. On the file server open **Command Prompt** as administrator.

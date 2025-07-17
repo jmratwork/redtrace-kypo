@@ -37,7 +37,7 @@ Several helper files in the repository streamline the KYPO deployment:
 ## Preparing the control machine
 
 Create the control machine and assign the following IP address:   
-   - `Ansible-Control` – 172.25.0.60
+   - `ansible-control` – 172.25.0.60
 
 Install Ansible that can reach all VMs. Copy the files from `inventory/` to `/etc/ansible/hosts` or supply them with `-i` when running playbooks.
 

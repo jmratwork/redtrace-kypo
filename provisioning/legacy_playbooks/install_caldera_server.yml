@@ -1,4 +1,4 @@
-- hosts: Audit-Control-01
+- hosts: audit-control-01
   become: yes
 
   vars:

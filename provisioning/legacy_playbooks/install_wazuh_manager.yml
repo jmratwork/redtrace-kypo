@@ -1,4 +1,4 @@
-- hosts: SIEM-Node
+- hosts: siem-node
   become: yes
 
   vars:
