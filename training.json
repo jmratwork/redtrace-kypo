@@ -8,7 +8,7 @@
     },
     {
       "title": "Detecting the Attack with Wazuh",
-      "content": "On SIEM-Node open Kibana at http://172.25.0.50:5601 and look in the Wazuh app under Security Events. Filter by 172.25.0.30 to view alerts.",
+      "content": "On siem-node open Kibana at http://172.25.0.50:5601 and look in the Wazuh app under Security Events. Filter by 172.25.0.30 to view alerts.",
       "solution": "Alerts referencing Caldera activity appear in the dashboard.",
       "hint": "screenshots/07_after_install_wazuh_manager.png shows the expected interface."
     },
@@ -20,7 +20,7 @@
     },
     {
       "title": "Exploring Lateral Movement",
-      "content": "On FileServer-01 run psexec with the credentials from Exercise 1 or use the Caldera lateral movement ability. Monitor Wazuh for remote service alerts.",
+      "content": "On fileserver-01 run psexec with the credentials from Exercise 1 or use the Caldera lateral movement ability. Monitor Wazuh for remote service alerts.",
       "solution": "A shell opens on the target and Wazuh logs the activity.",
       "hint": "Refer to screenshots/30_file_server_active_directory.png for context." 
     },
@@ -32,9 +32,9 @@
     },
     {
       "title": "Launching the RedTrace Attack Simulation",
-      "content": "Deploy Sandcat agents on WebServer-01 and FileServer-01 from Caldera and launch the predefined RedTrace operation.",
+      "content": "Deploy Sandcat agents on webserver-01 and fileserver-01 from Caldera and launch the predefined RedTrace operation.",
       "solution": "New agents appear online and the operation stages succeed in Caldera.",
-      "hint": "Ensure Caldera is running on Audit-Control-01 before starting." 
+      "hint": "Ensure Caldera is running on audit-control-01 before starting." 
     },
     {
       "title": "Detecting and Analysing Malicious Activity",

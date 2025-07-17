@@ -1,5 +1,5 @@
 - name: Install and configure Wazuh agent on Ubuntu
-  hosts: WebServer-01
+  hosts: webserver-01
   become: yes
 
   vars:
