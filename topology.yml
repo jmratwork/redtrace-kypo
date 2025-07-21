@@ -45,3 +45,6 @@ net_mappings:
   - host: siem-node
     network: enterprise-net
     ip: 172.25.0.50
+routers: []
+router_mappings: []
+groups: []
