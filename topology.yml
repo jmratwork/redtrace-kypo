@@ -1,26 +1,47 @@
 name: operation-redtrace
 hosts:
   - name: audit-control-01
-    os: kali-linux-2025.1
-    role: Red Team Operator
-    ip: 172.25.0.10
+    flavor: standard.small
+    base_box:
+      image: kali-linux-2025.1
+      mgmt_user: kali
   - name: webserver-01
-    os: ubuntu-22.04
-    role: Vulnerable Web Server
-    ip: 172.25.0.20
+    flavor: standard.small
+    base_box:
+      image: ubuntu-22.04
+      mgmt_user: ubuntu
   - name: fileserver-01
-    os: windows-server-2019
-    role: File Share (Domain Member)
-    ip: 172.25.0.30
+    flavor: standard.small
+    base_box:
+      image: windows-server-2019
+      mgmt_user: Administrator
   - name: domaincontroller
-    os: windows-server-2019
-    role: Active Directory Domain Controller
-    ip: 172.25.0.40
+    flavor: standard.small
+    base_box:
+      image: windows-server-2019
+      mgmt_user: Administrator
   - name: siem-node
-    os: ubuntu-22.04
-    role: Monitoring & SIEM
-    ip: 172.25.0.50
+    flavor: standard.small
+    base_box:
+      image: ubuntu-22.04
+      mgmt_user: ubuntu
 networks:
   - name: enterprise-net
     cidr: 172.25.0.0/24
     accessible_by_user: true
+net_mappings:
+  - host: audit-control-01
+    network: enterprise-net
+    ip: 172.25.0.10
+  - host: webserver-01
+    network: enterprise-net
+    ip: 172.25.0.20
+  - host: fileserver-01
+    network: enterprise-net
+    ip: 172.25.0.30
+  - host: domaincontroller
+    network: enterprise-net
+    ip: 172.25.0.40
+  - host: siem-node
+    network: enterprise-net
+    ip: 172.25.0.50
