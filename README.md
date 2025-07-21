@@ -40,7 +40,7 @@ Several helper files in the repository streamline the KYPO deployment:
 Create the control machine and assign the following IP address:   
    - `ansible-control` – 172.25.0.60
 
-Install Ansible that can reach all VMs. Copy the files from `inventory/` to `/etc/ansible/hosts` or supply them with `-i` when running playbooks.
+Install Ansible that can reach all VMs. Copy the files from `inventory/` to `/etc/ansible/hosts` or supply them with `-i` when running playbooks. Use `scenarios/operation-redtrace/inventory/hosts_ip.ini`, which defines static IP addresses required by the provisioning roles.
 
 ## Playbook and script execution order
 
@@ -49,7 +49,7 @@ The following image shows this working environment.
 ![Work Environment](screenshots/00_work_environment.png)
 
 ```bash
-ansible-playbook -i scenarios/operation-redtrace/inventory/hosts.ini \
+ansible-playbook -i scenarios/operation-redtrace/inventory/hosts_ip.ini \
   provisioning/playbook.yml -e @variables.yml --ask-pass --ask-become-pass
 $env:ADMIN_PASSWORD="<YourPassword>"
 .\promote.ps1
